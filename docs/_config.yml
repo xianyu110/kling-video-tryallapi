@@ -1,0 +1,5 @@
+title: "可灵 Kling 视频 API 调用教程（TryAllAPI）"
+description: "How to call Kling video via TryAllAPI — async text/image-to-video API tutorial. 模型广场选型、价格表、/kling/v1/videos。"
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
