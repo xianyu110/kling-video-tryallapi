@@ -36,7 +36,11 @@
 
 ## 二、在模型广场找到 Kling
 
-打开 [价格页](https://tryallapi.com/pricing) / 模型广场，供应商选 **Kling**，标签筛 **异步 / 视频 / 参考生视频**。主卡要点（公开定价接口快照，**截图待补**）：
+打开 [价格页](https://tryallapi.com/pricing) / 模型广场，供应商选 **Kling**，标签筛 **异步 / 视频 / 参考生视频**。详情卡截图如下：
+
+![可灵 Kling-video 模型广场详情卡：三端点与 Kling-2 分组价格表](docs/model-square.png)
+
+截图里详情卡要点（与广场文案一致）：
 
 | 字段 | 内容 |
 | --- | --- |
@@ -44,8 +48,8 @@
 | **供应商** | Kling |
 | **描述 gist** | 文生视频、图生视频、视频续写；多版本（含 Video-O1、V1.0–V2.6）；std / pro；时长常见 5 / 10 / 15 秒；部分版本支持音频与音色 |
 | **标签** | 异步、视频、参考生视频 |
-| **API（广场 endpoint 类型）** | Text to video / Image to video / Multi-image reference to video |
-| **计费** | 按次（`quota_type=1`）；分组 **Kling-2** |
+| **API** | `POST /kling/v1/videos/text2video`；`POST /kling/v1/videos/image2video`；`POST /kling/v1/videos/multi-image2video` |
+| **计费** | 按次；分组 **Kling-2**（详见下表） |
 
 同屏可见：`kling-3.0-turbo`、`kling-video-extend` 等。UI 品牌可能为 momoAPIPro；产品以 tryallapi.com 为准。
 
@@ -67,19 +71,40 @@
 
 ## 四、价格怎么读
 
-按次模型在公开接口中有 **`model_price`** 字段。快照（**以页面实时为准**）：
+截图「分组价格」挂在 **Kling-2**，按 **模型版本 / 模式 / 时长 / 音频 / 音色** 分档（**以页面实时为准**）。复现如下：
 
-| 模型 ID | model_price（快照） | 分组 | 分组倍率（快照） |
-| --- | --- | --- | --- |
-| **`kling-video`** | **0.0014706** | Kling-2 | 1.7 |
-| **`kling-3.0-turbo`** | **0.0014706** | Kling-2 | 1.7 |
-| **`kling-video-extend`** | **0.0014706** | Kling-2 | 1.7 |
+### kling-v2-5-turbo
 
-说明：
+| 模式 | 时长 | 音频 | 音色 | 价格 |
+| --- | --- | --- | --- | --- |
+| std | 5s | — | — | **$0.3750** |
+| std | 10s | — | — | **$0.7500** |
+| pro | 5s | — | — | **$0.6250** |
+| pro | 10s | — | — | **$1.250** |
 
-1. 上述为定价接口原始字段，**不是**替你换算后的「每条视频美元标价」；广场详情卡上的展示价、时长档、std/pro 差价以页面为准。
-2. 侧栏另有 **Kling-1（x1.2）** / **Kling-2（x1.7）** 倍率快照；主卡挂在 Kling-2。
-3. 版本（V2.x / O1）、时长（5/10/15s）、是否含音频都会影响实付——下单前看详情卡。
+### kling-v2-6
+
+| 模式 | 时长 | 音频 | 音色 | 价格 |
+| --- | --- | --- | --- | --- |
+| std | 5s | — | — | **$0.3750** |
+| std | 10s | — | — | **$0.7500** |
+| pro | 5s | — | — | **$0.6250** |
+| pro | 10s | — | — | **$1.250** |
+| pro | 5s | 是 | — | **$1.250** |
+| pro | 10s | 是 | 否 | **$2.500** |
+| pro | 5s | 是 | 是 | **$1.500** |
+| pro | 10s | 是 | 是 | **$3.000** |
+
+### kling-v3（按时长区间 3–15s，按秒计价）
+
+| 模式 | 时长 | 音频 | 音色 | 价格 |
+| --- | --- | --- | --- | --- |
+| std | 3–15s | — | — | **每秒 $0.1500** |
+| std | 3–15s | 是 | — | **每秒 $0.2250** |
+| pro | 3–15s | 否 | — | **每秒 $0.2000** |
+| pro | 3–15s | 是 | — | **每秒 $0.3000** |
+
+说明：请求体里的 `"model"` 仍填广场卡 ID **`kling-video`**；上表「模型版本」是详情卡内的计费分档（如 `kling-v2-6`），具体如何映射到请求字段**对照控制台详情卡**。相邻卡 `kling-3.0-turbo` / `kling-video-extend` 请打开各自详情读价。
 
 ---
 
@@ -191,7 +216,7 @@ TASK_ID='替换为创建返回的 id'
 | 注册试用（aff） | [https://tryallapi.com/register?aff=5A6A](https://tryallapi.com/register?aff=5A6A) |
 | 价格页 | [https://tryallapi.com/pricing](https://tryallapi.com/pricing) |
 
-**截图待补**。控制台与文档更新后以线上为准。
+详情卡截图见 `docs/model-square.png`。控制台与文档更新后以线上为准。
 
 ---
 
