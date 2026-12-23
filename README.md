@@ -2,6 +2,8 @@
 
 > **Kling（可灵）** 在聚合站上的主视频卡模型 ID 多为 **`kling-video`**（另有极速档 `kling-3.0-turbo`、延长档 `kling-video-extend` 等）。本文记录如何通过 **[TryAllAPI](https://tryallapi.com/)**，从模型广场选型、读价格字段，到文生视频 / 图生视频异步任务的接入骨架。价格与分组倍率**以页面实时为准**；示例仅为请求形态说明，未跑通真实出片。
 
+> 📊 **实测汇总**：本文模型 `kling-video` 的实时价格、分组倍率与模型广场实操截图核验见 [tryallapi-hub 专页](https://xianyu110.github.io/tryallapi-hub/models/kling-video.html)；全部 278 个在架模型目录见 [全模型实测汇总](https://xianyu110.github.io/tryallapi-hub/)。
+
 **Keywords:** Kling · 可灵视频 API · TryAllAPI · 异步视频生成 · `kling-video` · `/kling/v1/videos/text2video`
 
 ---
@@ -214,6 +216,7 @@ TASK_ID='替换为创建返回的 id'
 | --- | --- |
 | TryAllAPI 首页 | [https://tryallapi.com/](https://tryallapi.com/) |
 | 注册试用（aff） | [https://tryallapi.com/register?aff=5A6A](https://tryallapi.com/register?aff=5A6A) |
+| 实测汇总（本文模型） | [tryallapi-hub · kling-video](https://xianyu110.github.io/tryallapi-hub/models/kling-video.html) |
 | 价格页 | [https://tryallapi.com/pricing](https://tryallapi.com/pricing) |
 
 详情卡截图见 `docs/model-square.png`。控制台与文档更新后以线上为准。
